@@ -15,8 +15,22 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # options
 option(ENABLE_WARNINGS "Enable compiler warnings" ON)
 
-# subdirectories
+# libraries and subdirectories
+add_library(cpp-project-template)
+
+add_library(cpp-project-template::cpp_project_template
+    ALIAS cpp-project-template
+)
+
 add_subdirectory(src/libexample)
+
+target_include_directories(cpp-project-template
+    PUBLIC
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+)
+
+target_compile_features(cpp-project-template PUBLIC cxx_std_20)
 
 add_executable(cpp-project-template-app 
     src/main.cpp
